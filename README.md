@@ -26,8 +26,8 @@ You should read scripts before running them as administrator, including this one
 | Intel graphics | Maximum performance | Maximum battery life |
 | Screen off / sleep | 10 min / never | 3 min / 5 min |
 | Hibernate | Never | After 1 hour |
-| Brightness | Unchanged | 50% |
-| Energy Saver | Unchanged | Always on |
+| Brightness | Unchanged | Energy Saver dims to 50% of your normal level |
+| Energy Saver | Off unless you turn it on (then it also dims to 50%) | Always on |
 | Built-in screen | Highest refresh rate | 60 Hz, or the nearest it offers |
 
 It also turns on Windows' "Optimizations for windowed games".
@@ -63,11 +63,12 @@ Tested on one laptop: Core i7-9750H, RTX 2070 Max-Q, 240 Hz screen.
 | Test | Before | After |
 |---|---|---|
 | 40-second CPU load on the charger (score, higher is better) | 650,163 | 650,176 |
-| Battery drain at light use, similar brightness (about 70%), one short run each | 15.2 W | 16.0 W |
+| Battery drain at light use, about 70% brightness, short runs | 15.2 W | 16.0 W, then 14.4 W after a restart |
 
 - **CPU speed on the charger did not change.** Windows' "Best performance" mode was already doing that job.
 - **No battery saving has been shown yet at light use.** Readings swung by several watts from minute to minute, more than any difference between the settings.
-- The 50% brightness default and turbo-off under heavy load should save power, but neither has been measured properly here.
+- The 50% dimming and turbo-off under heavy load should save power, but neither has been measured here.
+- Switching was confirmed by unplugging and replugging: 50% brightness and 60 Hz within 6 seconds, then back to 100% and 240 Hz.
 - Game FPS has not been measured.
 
 Settings cannot replace hardware. Two memory sticks instead of one, a healthy battery and clean fans may do more than any tweak.

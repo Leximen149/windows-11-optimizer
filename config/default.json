@@ -15,7 +15,7 @@
       "hibernateSeconds": 0,
       "brightness": null,
       "energySaverBelowPercent": null,
-      "energySaverBrightness": null
+      "energySaverBrightness": 50
     },
     "battery": {
       "turbo": 0,
@@ -28,9 +28,9 @@
       "screenOffSeconds": 180,
       "sleepSeconds": 300,
       "hibernateSeconds": 3600,
-      "brightness": 50,
+      "brightness": null,
       "energySaverBelowPercent": 100,
-      "energySaverBrightness": 100
+      "energySaverBrightness": 50
     }
   },
   "display": {

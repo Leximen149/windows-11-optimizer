@@ -17,7 +17,8 @@ $script:PowerCatalog = @(
     @{ Key = 'hibernateSeconds'; Label = 'Hibernate after (seconds, 0 = never)'; Sub = '238c9fa8-0aad-41ed-83f4-97be242c8f20'; Ids = @('9d7815a6-7ee4-497e-8888-515a05f02364'); Min = 0; Max = 604800 }
     @{ Key = 'energySaverBelowPercent'; Label = 'Energy Saver below battery %'; Sub = 'de830923-a562-41af-a086-e3a2c6bad2da'; Ids = @('e69653ca-cf7f-4f05-aa73-cb833fa90ad4'); Min = 0; Max = 100 }
     @{ Key = 'energySaverBrightness'; Label = 'Energy Saver brightness scale'; Sub = 'de830923-a562-41af-a086-e3a2c6bad2da'; Ids = @('13d09884-f74e-474a-a852-b6bde8ad03a8'); Min = 10; Max = 100 }
-    # Last on purpose: changing the Energy Saver scale can make Windows rewrite the brightness.
+    # Unused by default: with Energy Saver on, Windows rewrites a fixed brightness when the power source changes.
+    # The Energy Saver scale above dims reliably and leaves the normal brightness alone.
     @{ Key = 'brightness'; Label = 'Screen brightness'; Sub = '7516b95f-f776-4464-8c53-06167f40cc99'; Ids = @('aded5e82-b909-4619-9949-f5d71dac0bcb'); Min = 10; Max = 100 }
 )
 

@@ -41,8 +41,14 @@ Describe 'Power planning' {
         (Get-PowerPlanChanges (New-TestHardware) (Get-TestConfig) | Where-Object Label -EQ 'Minimum CPU state on charger') | Should -BeNullOrEmpty
     }
     It 'sets brightness after the Energy Saver scale, which can overwrite it' {
-        $labels = @(Get-PowerPlanChanges (New-TestHardware) (Get-TestConfig) | Where-Object Side -EQ 'DC').Label
+        $cfg = Get-TestConfig; $cfg.power.battery.brightness = 50
+        $labels = @(Get-PowerPlanChanges (New-TestHardware) $cfg | Where-Object Side -EQ 'DC').Label
         [array]::IndexOf($labels, 'Screen brightness on battery') | Should -BeGreaterThan ([array]::IndexOf($labels, 'Energy Saver brightness scale on battery'))
+    }
+    It 'dims through Energy Saver by default and leaves the normal brightness alone' {
+        $c = @(Get-PowerPlanChanges (New-TestHardware) (Get-TestConfig))
+        ($c | Where-Object Label -Like 'Screen brightness*') | Should -BeNullOrEmpty
+        ($c | Where-Object Label -EQ 'Energy Saver brightness scale on battery').Value | Should -Be 50
     }
     It 'accepts 100% minimum CPU state' {
         $cfg = Get-TestConfig; $cfg.power.charger.minCpuPercent = 100
