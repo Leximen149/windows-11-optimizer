@@ -1,0 +1,53 @@
+{
+  "power": {
+    "enabled": true,
+    "switchToBalancedPlan": false,
+    "charger": {
+      "turbo": 2,
+      "energyPreference": 0,
+      "minCpuPercent": null,
+      "maxCpuPercent": 100,
+      "pciePowerSaving": 0,
+      "intelGraphics": 2,
+      "wifiPowerSaving": 0,
+      "screenOffSeconds": 600,
+      "sleepSeconds": 0,
+      "hibernateSeconds": 0,
+      "brightness": null,
+      "energySaverBelowPercent": null,
+      "energySaverBrightness": null
+    },
+    "battery": {
+      "turbo": 0,
+      "energyPreference": 80,
+      "minCpuPercent": 5,
+      "maxCpuPercent": 100,
+      "pciePowerSaving": 2,
+      "intelGraphics": 0,
+      "wifiPowerSaving": 3,
+      "screenOffSeconds": 180,
+      "sleepSeconds": 300,
+      "hibernateSeconds": 3600,
+      "brightness": 50,
+      "energySaverBelowPercent": 100,
+      "energySaverBrightness": 100
+    }
+  },
+  "display": {
+    "switchRefreshRate": true,
+    "batteryHz": 60
+  },
+  "gaming": {
+    "windowedOptimizations": true,
+    "disableBackgroundRecording": false,
+    "disableMemoryIntegrity": false,
+    "fastGpuApps": []
+  },
+  "cleanup": {
+    "disableStartupApps": [],
+    "manualServices": [],
+    "removeApps": [],
+    "clearTempFiles": false,
+    "tempFilesOlderThanDays": 7
+  }
+}

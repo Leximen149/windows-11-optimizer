@@ -1,0 +1,5 @@
+# Personal settings, backups, logs and measurements never belong in the repo
+*.local.json
+*.log
+backup*.json
+measurements/

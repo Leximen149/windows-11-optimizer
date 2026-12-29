@@ -1,0 +1,36 @@
+name: Checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [Planning, Power, System]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test on Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          Install-PackageProvider NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
+          Install-Module Pester -RequiredVersion 5.7.1 -Force -SkipPublisherCheck -Scope CurrentUser
+          Import-Module Pester -RequiredVersion 5.7.1
+          Invoke-Pester "tests\${{ matrix.suite }}.Tests.ps1" -Output Detailed -CI
+  lint:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer
+        shell: powershell
+        run: |
+          Install-PackageProvider NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Force -Scope CurrentUser
+          $issues = Invoke-ScriptAnalyzer . -Recurse -Settings .\PSScriptAnalyzerSettings.psd1
+          $issues | Format-Table ScriptName, Line, RuleName, Message -Wrap
+          if ($issues) { exit 1 }
